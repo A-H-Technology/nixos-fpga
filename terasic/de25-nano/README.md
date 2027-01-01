@@ -170,7 +170,7 @@ All options live under `hardware.terasic.de25-nano`:
 
 | Option | Default | What it's for |
 |--------|---------|---------------|
-| `kernelSource` | `"terasic"` | `"mainline"` boots nixpkgs' kernel (7.4-rc) with the board's device tree patched in ([kernel/mainline.nix](kernel/mainline.nix)). Not hardware-tested yet. |
+| `kernelSource` | `"terasic"` | `"mainline"` boots nixpkgs' latest kernel (7.4) with the board's device tree patched in ([kernel/mainline.nix](kernel/mainline.nix)). Not hardware-tested yet. |
 | `kernel` | the one `kernelSource` names | Use `.override`/`.overrideAttrs` to change it. A different kernel means building it yourself. |
 | `uboot` | stock `u-boot.itb` ([provenance](PROVENANCE.md)); on mainline, with BL31 from Altera's TF-A ([below](#bl31)) | Any package with a `u-boot.itb` at its root. Installed on the FAT partition at boot and on every switch; the replaced one is kept as `u-boot.itb.prev`. |
 | `phase1HpsIoHash` | the flake's phase 1's (agilex5-re `phase1/de25-nano`) | Installed as `/etc/fpga/phase1/hps_io_hash`: `chipsmith flash --ssh` refuses a core for another phase 1, which would wedge the SDM. It says what the system was built for; the QSPI is written by hand and Linux can't read it back. |
